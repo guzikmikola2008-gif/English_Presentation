@@ -1,0 +1,470 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    /* Якщо картинка не завантажиться, буде приємний блакитний колір */
+    background-color: #e0f2fe; 
+    overflow-x: hidden;
+}
+
+/* Яскравий сонячний фон */
+.sunny-landing {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Ставимо життєрадісне фото яскравого озера та гір влітку */
+    background: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+    padding: 20px;
+}
+
+/* Скляна картка по центру */
+.content-card {
+    background: rgba(255, 255, 255, 0.85); /* Білий напівпрозорий колір */
+    backdrop-filter: blur(12px); /* Розмиття фону позаду картки */
+    padding: 60px 70px;
+    border-radius: 40px; /* Дуже круглі, м'які кути */
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); /* М'яка тінь */
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    max-width: 800px;
+    /* Весела анімація польоту (картка дихає) */
+    animation: float 6s ease-in-out infinite; 
+}
+
+/* Ключові кадри для анімації польоту */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Жовтий бейджик зверху */
+.badge {
+    display: inline-block;
+    background: #fef08a;
+    color: #854d0e;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+}
+
+/* Головний заголовок */
+.content-card h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: #1e293b; /* Темно-синій, майже чорний для контрасту */
+    margin-bottom: 15px;
+    line-height: 1.1;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: #475569;
+    margin-bottom: 45px;
+    font-weight: 600;
+}
+
+/* Контейнер для кнопок */
+.language-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap; /* Щоб на телефонах кнопки ставали одна під одною */
+}
+
+/* Спільний стиль кнопок */
+.btn {
+    text-decoration: none;
+    padding: 16px 35px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    border-radius: 50px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Дуже плавна і соковита анімація */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Англійська кнопка (світло-синя) */
+.btn-fun-english {
+    background-color: #3b82f6; 
+    color: white;
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+}
+
+.btn-fun-english:hover {
+    transform: translateY(-6px) scale(1.05); /* Кнопка підстрибує і збільшується */
+    background-color: #2563eb;
+    box-shadow: 0 15px 30px rgba(59, 130, 246, 0.5);
+}
+
+/* Українська кнопка (сонячно-помаранчева) */
+.btn-fun-ukrainian {
+    background-color: #f59e0b;
+    color: white;
+    box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+}
+
+.btn-fun-ukrainian:hover {
+    transform: translateY(-6px) scale(1.05);
+    background-color: #d97706;
+    box-shadow: 0 15px 30px rgba(245, 158, 11, 0.5);
+}
+
+/* === СТИЛІ ДЛЯ СТОРІНКИ ЧИТАННЯ (ENGLISH.HTML) === */
+.reading-body {
+    background-color: #f1f5f9; /* Світло-сірий фон сторінки */
+}
+
+/* Шапка на пів екрана з красивим фоном */
+.story-header {
+    height: 55vh; 
+    background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?q=80&w=1920&auto=format&fit=crop') center/cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Кнопка назад */
+.back-btn {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.1rem;
+    background: rgba(255,255,255,0.15);
+    padding: 12px 25px;
+    border-radius: 30px;
+    backdrop-filter: blur(8px);
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.back-btn:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateX(-5px);
+}
+
+.header-content {
+    text-align: center;
+    color: white;
+}
+
+.header-content h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: #fcd34d;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.header-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+/* Широкий білий блок для тексту */
+.story-content {
+    max-width: 1000px;
+    margin: -60px auto 100px; /* Блок красиво "наїжджає" на темну шапку */
+    background: white;
+    padding: 70px 80px;
+    border-radius: 30px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 10;
+}
+
+/* Панель з аудіо */
+.audio-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+    padding: 20px 40px;
+    border-radius: 50px;
+    border: 2px solid #e2e8f0;
+    margin-bottom: 50px;
+}
+
+.audio-bar span {
+    font-weight: 800;
+    color: #3b82f6;
+    font-size: 1.3rem;
+}
+
+/* Стилі для зображень */
+.story-image {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 50px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.story-image-small {
+    width: 400px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    margin: 15px 0 30px 40px;
+}
+
+.right {
+    float: right; /* Робить так, щоб текст обтікав картинку зліва */
+}
+
+/* Стиль самого тексту */
+.text-blocks p {
+    font-size: 1.35rem;
+    line-height: 1.9;
+    color: #334155;
+    margin-bottom: 30px;
+    text-align: justify;
+}
+
+/* === НАВІГАЦІЯ: КНОПКА "ДАЛІ" === */
+.page-navigation {
+    display: flex;
+    justify-content: flex-end; /* Вирівнюємо кнопку по правому краю */
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 2px dashed #cbd5e1; /* Пунктирна лінія для краси */
+}
+
+.btn-next {
+    background-color: #10b981; /* Гарний смарагдовий колір */
+    color: white;
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+
+.btn-next:hover {
+    transform: translateX(8px) scale(1.05); /* Кнопка стрибає вправо, показуючи напрямок */
+    background-color: #059669;
+    box-shadow: 0 15px 30px rgba(16, 185, 129, 0.5);
+}
+
+/* === СІТКА ДОСЬЄ (english2.html) === */
+.characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.character-card {
+    background: #f8fafc;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.3s ease;
+}
+
+.character-card:hover {
+    transform: translateY(-10px); /* Картка піднімається при наведенні */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.char-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.char-info {
+    padding: 20px;
+}
+
+.char-info h4 {
+    color: #1e293b;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+}
+
+.char-info p {
+    font-size: 1rem;
+    color: #475569;
+    line-height: 1.5;
+}
+
+/* === СТИЛІ ДЛЯ СЛОВНИКА (english2.html) === */
+.vocabulary-section {
+    padding: 20px;
+}
+
+.vocab-list {
+    list-style: none;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.vocab-list li {
+    background: #f8fafc;
+    margin-bottom: 15px;
+    padding: 18px 25px;
+    border-radius: 15px;
+    font-size: 1.3rem;
+    border-left: 6px solid #ef4444; /* Червона детективна лінія збоку */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    color: #475569;
+    transition: transform 0.2s;
+}
+
+.vocab-list li:hover {
+    transform: scale(1.02);
+    background: #ffffff;
+}
+
+.vocab-list li strong {
+    color: #1e293b;
+    margin-right: 10px;
+}
+
+/* === НОВІ СТИЛІ ДЛЯ КРАСИВОГО ТЕКСТУ === */
+.drop-cap:first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    float: left;
+    margin-right: 15px;
+    line-height: 1;
+    color: #3b82f6;
+}
+
+.story-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: #1e293b;
+    border-left: 5px solid #f59e0b;
+    padding-left: 20px;
+    margin: 30px 0;
+    background: #fffbeb;
+    padding: 20px;
+    border-radius: 0 15px 15px 0;
+}
+
+/* === КРАСИВА СІТКА СЛІВ ДЛЯ СТОРІНКИ 6 === */
+.vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.vocab-card {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 30px 25px;
+    position: relative;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.vocab-card:hover {
+    transform: translateY(-8px);
+    background: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 15px 30px rgba(59, 130, 246, 0.08);
+}
+
+.vocab-num {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #cbd5e1;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.vocab-card h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.vocab-def {
+    font-size: 1.05rem;
+    color: #64748b;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.vocab-trans {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    align-self: flex-start;
+}
+
+/* =========================================
+   📱 МОБІЛЬНА ВЕРСІЯ (Для екранів до 768px)
+   ========================================= */
+@media (max-width: 768px) {
+    
+    /* Розтягуємо головний білий блок на весь екран */
+    .story-content {
+        padding: 20px 15px !important;
+        margin: -30px 10px 0 10px !important; 
+        border-radius: 20px !important;
+    }
+
+    /* Прибираємо бокові відступи для самого тексту */
+    .text-blocks {
+        padding: 0 !important;
+        width: 100% !important;
+        /* На телефоні текст краще вирівнювати по лівому краю, щоб не було дірок */
+        text-align: left !important; 
+    }
+
+    /* Робимо аудіоплеєр нормальним, а не стиснутим */
+    .audio-bar {
+        width: 100% !important;
+        flex-direction: column !important;
+        padding: 15px !important;
+        margin-bottom: 20px !important;
+        border-radius: 15px !important;
+    }
+
+    audio {
+        width: 100% !important;
+    }
+
+    /* Робимо шрифт трохи меншим */
+    p {
+        font-size: 1.1rem !important;
+        line-height: 1.5 !important;
+    }
+
+    /* Адаптуємо буквицю (першу велику літеру) */
+    .drop-cap:first-letter {
+        font-size: 2.5rem !important;
+        margin-right: 8px !important;
+    }
+}
